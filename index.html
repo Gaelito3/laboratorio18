@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Laboratorio 18 - AJAX, Módulos y Expresiones Regulares</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Panel de control -->
+    <div class="control-panel">
+        <button class="control-btn" onclick="toggleTheme()" title="Cambiar tema">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="control-btn" onclick="showApiConsole()" title="Consola API">
+            <i class="fas fa-code"></i>
+        </button>
+        <button class="control-btn" onclick="exportAllCode()" title="Exportar código">
+            <i class="fas fa-download"></i>
+        </button>
+    </div>
+
+    <!-- Consola API -->
+    <div class="api-console" id="apiConsole">
+        <div class="console-header">
+            <h4><i class="fas fa-terminal"></i> Consola de API</h4>
+            <button class="btn-small" onclick="clearApiConsole()">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+        <div class="console-output" id="apiOutput"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="title-section">
+                    <h1><i class="fas fa-network-wired"></i> Laboratorio 18</h1>
+                    <h2>AJAX, Módulos y Expresiones Regulares</h2>
+                    <p class="tagline">Comunicación con APIs, organización modular y patrones de texto</p>
+                </div>
+                <div class="header-info">
+                    <div class="info-chip">
+                        <i class="fas fa-user-graduate"></i>
+                        <input type="text" id="studentName" value="Juan Pérez" onchange="updateStudentInfo()">
+                    </div>
+                    <div class="info-chip">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">00:00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navegación -->
+            <nav class="tabs">
+                <button class="tab active" onclick="showTab('ajax')">
+                    <i class="fas fa-cloud"></i> AJAX
+                </button>
+                <button class="tab" onclick="showTab('modulos')">
+                    <i class="fas fa-cube"></i> Módulos
+                </button>
+                <button class="tab" onclick="showTab('regex')">
+                    <i class="fas fa-search"></i> Regex
+                </button>
+                <button class="tab" onclick="showTab('ejercicios')">
+                    <i class="fas fa-tasks"></i> Todos los Ejercicios
+                </button>
+            </nav>
+        </header>
+
+        <!-- Contenido principal -->
+        <main>
+            <!-- Sección AJAX -->
+            <section id="ajax" class="tab-content active">
+                <h2><i class="fas fa-cloud-download-alt"></i> AJAX con Fetch API</h2>
+                <p class="section-description">Trabaja con APIs remotas usando fetch() con promesas y async/await</p>
+                
+                <div class="cards-grid">
+                    <!-- Ejercicio 3: Fetch con promesas -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="exercise-number">03</span>
+                            <h3>Fetch con Promesas</h3>
+                            <span class="exercise-tag">GET User</span>
+                        </div>
+                        <p>Cargar datos del usuario 10 usando fetch con promesas</p>
+                        <div class="card-actions">
+                            <button class="btn-card" onclick="ejercicio3()">
+                                <i class="fas fa-play"></i> Ejecutar
+                            </button>
+                            <button class="btn-card secondary" onclick="showCode('code3')">
+                                <i class="fas fa-code"></i> Ver Código
+                            </button>
+                        </div>
+                        <div class="code-preview" id="code3">
+<pre><code>function cargarUsuarioPromesa() {
+    fetch('https://jsonplaceholder.typicode.com/users/10')
+        .then(response => {
+            if (!response.ok) throw new Error('Error en la respuesta');
+            return response.json();
+        })
+        .then(data => {
+            console.log('Usuario cargado:', data);
+            return data;
+        })
+        .catch(error => console.error('Error:', error));
+}</code></pre>
+                        </div>
+                        <div class="card-result">
+                            <h4>Resultado:</h4>
+                            <div class="result-output" id="result3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 4: Fetch con async/await -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="exercise-number">04</span>
+                            <h3>Fetch con Async/Await</h3>
+                            <span class="exercise-tag">GET User</span>
+                        </div>
+                        <p>Cargar datos del usuario 10 usando async/await</p>
+                        <div class="card-actions">
+                            <button class="btn-card" onclick="ejercicio4()">
+                                <i class="fas fa-play"></i> Ejecutar
+                            </button>
+                        </div>
+                        <div class="card-result">
+                            <h4>Resultado:</h4>
+                            <div class="result-output" id="result4"></div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 5: Lista de usuarios con promesas -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="exercise-number">05</span>
+                            <h3>Lista de Usuarios (Promesas)</h3>
+                            <span class="exercise-tag">GET All Users</span>
+                        </div>
+                        <p>Obtener todos los usuarios y mostrar solo los nombres</p>
+                        <div class="card-actions">
+                            <button class="btn-card" onclick="ejercicio5()">
+                                <i class="fas fa-users"></i> Cargar Usuarios
+                            </button>
+                        </div>
+                        <div class="card-result">
+                            <h4>Usuarios:</h4>
+                            <div class="result-output" id="result5"></div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 6: Lista de usuarios con async/await -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="exercise-number">06</span>
+                            <h3>Lista de Usuarios (Async/Await)</h3>
+                            <span class="exercise-tag">GET All Users</span>
+                        </div>
+                        <p>Obtener todos los usuarios con async/await</p>
+                        <div class="card-actions">
+                            <button class="btn-card" onclick="ejercicio6()">
+                                <i class="fas fa-users"></i> Cargar Usuarios
+                            </button>
+                        </div>
+                        <div class="card-result">
+                            <h4>Usuarios:</h4>
+                            <div class="result-output" id="result6"></div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 7: DOM con promesas -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="exercise-number">07</span>
+                            <h3>Actualizar DOM (Promesas)</h3>
+                            <span class="exercise-tag">User 2 → DOM</span>
+                        </div>
+                        <p>Mostrar datos del usuario 2 en el DOM</p>
+                        <div class="card-actions">
+                            <button class="btn-card" onclick="ejercicio7()">
+                                <i class="fas fa-user"></i> Cargar Usuario 2
+                            </button>
+                        </div>
+                        <div class="card-result">
+                            <div class="user-card" id="userCard7">
+                                <p>Haz clic en el botón para cargar los datos</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 8: DOM con async/await -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="exercise-number">08</span>
+                            <h3>Actualizar DOM (Async/Await)</h3>
+                            <span class="exercise-tag">User 2 → DOM</span>
+                        </div>
+                        <p>Mostrar datos del usuario 2 con async/await</p>
+                        <div class="card-actions">
+                            <button class="btn-card" onclick="ejercicio8()">
+                                <i class="fas fa-user"></i> Cargar Usuario 2
+                            </button>
+                        </div>
+                        <div class="card-result">
+                            <div class="user-card" id="userCard8">
+                                <p>Haz clic en el botón para cargar los datos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Módulos -->
+            <section id="modulos" class="tab-content">
+                <h2><i class="fas fa-cubes"></i> Módulos en JavaScript</h2>
+                <p class="section-description">Organiza tu código en archivos separados con import/export</p>
+                
+                <div class="modules-container">
+                    <!-- Ejercicio 9: Sistema modular -->
+                    <div class="card full-width">
+                        <div class="card-header">
+                            <span class="exercise-number">09-10</span>
+                            <h3>Sistema Modular de Operaciones</h3>
+                            <span class="exercise-tag">Modules</span>
+                        </div>
+                        
+                        <div class="modules-grid">
+                            <!-- Módulo 1 -->
+                            <div class="module-card">
+                                <h4><i class="fas fa-file-code"></i> sumaResta.js</h4>
+                                <div class="code-module">
+<pre><code>// Exportaciones nombradas
+export function sumar(a, b) {
+    return a + b;
+}
+
+export function restar(a, b) {
+    return a - b;
+}</code></pre>
+                                </div>
+                            </div>
+                            
+                            <!-- Módulo 2 -->
+                            <div class="module-card">
+                                <h4><i class="fas fa-file-code"></i> multiplicacionDivision.js</h4>
+                                <div class="code-module">
+<pre><code>// Exportación por defecto
+export default function multiplicar(a, b) {
+    return a * b;
+}
+
+// Exportación nombrada
+export function dividir(a, b) {
+    if (b === 0) {
+        throw new Error("No se puede dividir entre cero");
+    }
+    return a / b;
+}</code></pre>
+                                </div>
+                            </div>
+                            
+                            <!-- Módulo 3 -->
+                            <div class="module-card">
+                                <h4><i class="fas fa-file-code"></i> app.js</h4>
+                                <div class="code-module">
+<pre><code>import multiplicar, { dividir } from './multiplicacionDivision.js';
+import { sumar, restar } from './sumaResta.js';
+
+try {
+    console.log('Suma:', sumar(10, 5));
+    console.log('Resta:', restar(10, 5));
+    console.log('Multiplicación:', multiplicar(10, 5));
+    console.log('División:', dividir(10, 5));
+    console.log('División por cero:', dividir(10, 0));
+} catch (error) {
+    console.log('Error en división:', error.message);
+}</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <button class="btn-card" onclick="ejercicio9()">
+                                <i class="fas fa-play"></i> Ejecutar Módulos
+                            </button>
+                        </div>
+                        
+                        <div class="card-result">
+                            <h4>Resultado de las Operaciones:</h4>
+                            <div class="result-output" id="result9"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Regex -->
+            <section id="regex" class="tab-content">
+                <h2><i class="fas fa-search"></i> Expresiones Regulares</h2>
+                <p class="section-description">Valida, busca y transforma texto con patrones</p>
+                
+                <div class="cards-grid">
+                    <!-- Ejercicio 11: Contraseña fuerte -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="exercise-number">11</span>
+                            <h3>Validar Contraseña Fuerte</h3>
+                            <span class="exercise-tag">Regex</span>
+                        </div>
+                        <p>Mínimo 8 caracteres, 1 mayúscula, 1 minúscula, 1 número</p>
+                        <div class="regex-input">
+                            <input type="password" id="passwordInput" placeholder="Ingresa una contraseña">
+                            <button class="btn-small" onclick="validarPassword()">
+                                <i class="fas fa-check"></i> Validar
+                            </button>
+                        </div>
+                        <div class="regex-pattern">
+                            <strong>Patrón:</strong>
+                            <code>/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/</code>
+                        </div>
+                        <div class="card-result">
+                            <div class="result-output" id="result11"></div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 12: URLs seguras -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="exercise-number">12</span>
+                            <h3>Buscar URLs Seguras</h3>
+                            <span class="exercise-tag">Regex</span>
+                        </div>
+                        <p>Encuentra URLs HTTPS en un texto</p>
+                        <div class="regex-input">
+                            <textarea id="urlText" placeholder="Texto con URLs...">Visita https://google.com y https://github.com</textarea>
+                            <button class="btn-small" onclick="buscarUrls()">
+                                <i class="fas fa-search"></i> Buscar URLs
+                            </button>
+                        </div>
+                        <div class="regex-pattern">
+                            <strong>Patrón:</strong>
+                            <code>/https?:\/\/[^\s]+/g</code>
+                        </div>
+                        <div class="card-result">
+                            <div class="result-output" id="result12"></div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 13: Quitar etiquetas HTML -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="exercise-number">13</span>
+                            <h3>Quitar Etiquetas HTML</h3>
+                            <span class="exercise-tag">Regex</span>
+                        </div>
+                        <p>Eliminar etiquetas HTML de un texto</p>
+                        <div class="regex-input">
+                            <textarea id="htmlText" placeholder="Texto con HTML..."><h1>Título</h1><p>Párrafo <strong>importante</strong></p></textarea>
+                            <button class="btn-small" onclick="quitarHtml()">
+                                <i class="fas fa-broom"></i> Limpiar HTML
+                            </button>
+                        </div>
+                        <div class="regex-pattern">
+                            <strong>Patrón:</strong>
+                            <code>/<[^>]*>/g</code>
+                        </div>
+                        <div class="card-result">
+                            <div class="result-output" id="result13"></div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 14: Dividir en oraciones -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="exercise-number">14</span>
+                            <h3>Dividir en Oraciones</h3>
+                            <span class="exercise-tag">Regex</span>
+                        </div>
+                        <p>Separar texto en oraciones</p>
+                        <div class="regex-input">
+                            <textarea id="sentencesText" placeholder="Texto con oraciones...">Hola mundo. ¿Cómo estás? ¡Excelente!</textarea>
+                            <button class="btn-small" onclick="dividirOraciones()">
+                                <i class="fas fa-cut"></i> Dividir
+                            </button>
+                        </div>
+                        <div class="regex-pattern">
+                            <strong>Patrón:</strong>
+                            <code>/[.!?]+/</code>
+                        </div>
+                        <div class="card-result">
+                            <div class="result-output" id="result14"></div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 15: Validar fecha -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="exercise-number">15</span>
+                            <h3>Validar Fecha (dd/mm/yyyy)</h3>
+                            <span class="exercise-tag">Regex</span>
+                        </div>
+                        <p>Validar formato de fecha</p>
+                        <div class="regex-input">
+                            <input type="text" id="dateInput" placeholder="dd/mm/yyyy" value="15/12/2023">
+                            <button class="btn-small" onclick="validarFecha()">
+                                <i class="fas fa-calendar-check"></i> Validar
+                            </button>
+                        </div>
+                        <div class="regex-pattern">
+                            <strong>Patrón:</strong>
+                            <code>/^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/</code>
+                        </div>
+                        <div class="card-result">
+                            <div class="result-output" id="result15"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Todos los ejercicios -->
+            <section id="ejercicios" class="tab-content">
+                <h2><i class="fas fa-list-check"></i> Resumen de Ejercicios</h2>
+                
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h3><i class="fas fa-cloud"></i> Ejercicios AJAX (3-8)</h3>
+                        <ul class="exercise-list">
+                            <li><button onclick="ejercicio3()" class="exercise-link">3. Fetch con promesas</button></li>
+                            <li><button onclick="ejercicio4()" class="exercise-link">4. Fetch con async/await</button></li>
+                            <li><button onclick="ejercicio5()" class="exercise-link">5. Usuarios con promesas</button></li>
+                            <li><button onclick="ejercicio6()" class="exercise-link">6. Usuarios con async/await</button></li>
+                            <li><button onclick="ejercicio7()" class="exercise-link">7. DOM con promesas</button></li>
+                            <li><button onclick="ejercicio8()" class="exercise-link">8. DOM con async/await</button></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <h3><i class="fas fa-cube"></i> Ejercicios Módulos (9-10)</h3>
+                        <ul class="exercise-list">
+                            <li><button onclick="ejercicio9()" class="exercise-link">9-10. Sistema modular</button></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <h3><i class="fas fa-search"></i> Ejercicios Regex (11-15)</h3>
+                        <ul class="exercise-list">
+                            <li><button onclick="validarPassword()" class="exercise-link">11. Contraseña fuerte</button></li>
+                            <li><button onclick="buscarUrls()" class="exercise-link">12. URLs seguras</button></li>
+                            <li><button onclick="quitarHtml()" class="exercise-link">13. Quitar HTML</button></li>
+                            <li><button onclick="dividirOraciones()" class="exercise-link">14. Dividir oraciones</button></li>
+                            <li><button onclick="validarFecha()" class="exercise-link">15. Validar fecha</button></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Ejercicio 16: GitHub -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="exercise-number">16</span>
+                        <h3>GitHub y Documentación</h3>
+                        <span class="exercise-tag">Final</span>
+                    </div>
+                    <p>Subir proyecto a GitHub y crear documentación</p>
+                    <div class="card-actions">
+                        <button class="btn-card" onclick="simularGitHub()">
+                            <i class="fab fa-github"></i> Simular GitHub
+                        </button>
+                        <button class="btn-card secondary" onclick="generarReporte()">
+                            <i class="fas fa-file-pdf"></i> Generar Reporte
+                        </button>
+                    </div>
+                    <div class="card-result">
+                        <div class="result-output" id="result16"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-info">
+                <div class="student-info">
+                    <h4><i class="fas fa-user-circle"></i> Información del Estudiante</h4>
+                    <div class="info-grid">
+                        <div>
+                            <label>Autor:</label>
+                            <input type="text" id="inputAutor" value="Juan Pérez">
+                        </div>
+                        <div>
+                            <label>Colaboró con:</label>
+                            <input type="text" id="inputColaborador" placeholder="Nombres o IA">
+                        </div>
+                        <div>
+                            <label>Tiempo:</label>
+                            <input type="text" id="inputTiempo" value="2 horas">
+                        </div>
+                    </div>
+                    <button class="btn-small" onclick="guardarInformacion()">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </div>
+            
+            <div class="credits">
+                <p><strong>Laboratorio 18 - AJAX, Módulos y Expresiones Regulares</strong></p>
+                <p>EPIS - UNSA 2025 II - Introducción al Desarrollo Web</p>
+                <p class="timestamp" id="timestamp"></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="modules/app.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
